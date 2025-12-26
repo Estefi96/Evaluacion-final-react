@@ -18,10 +18,19 @@ export default function HomeScreen() {
 
       <TouchableOpacity
         style={[styles.logoutButton, { borderColor: theme.primary }]}
-        onPress={async () => {
+        onPress={() => {
           Alert.alert('Cerrar sesión', '¿Seguro que deseas cerrar sesión?', [
             { text: 'Cancelar', style: 'cancel' },
-            { text: 'Sí', style: 'destructive', onPress: async () => { await logout(); router.replace('/'); } },
+            { 
+              text: 'Sí', 
+              style: 'destructive', 
+              onPress: async () => { 
+                await logout();
+                setTimeout(() => {
+                  router.replace('/loggedout');
+                }, 100);
+              } 
+            },
           ]);
         }}
       >

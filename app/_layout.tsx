@@ -28,6 +28,7 @@ function AppRoutes() {
     <Stack screenOptions={{ headerShown: false }}>
       {token ? <Stack.Screen name="(tabs)" /> : null}
       {token ? <Stack.Screen name="detalle-tarea/[id]" /> : null}
+      <Stack.Screen name="loggedout" />
       {!token ? <Stack.Screen name="index" /> : null}
       {!token ? <Stack.Screen name="register" /> : null}
     </Stack>
